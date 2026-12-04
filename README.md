@@ -6,7 +6,7 @@
 
 - `src/pages/`：路由。中文在根目錄，英文在 `en/`
 - `src/content/index.ts`：中英文案
-- `src/components/`、`src/layouts/`、`src/styles/`：版面與樣式
+- `src/components/`、`src/layouts/`、`src/styles/`、`src/assets/`：版面、樣式與本機字型
 - `public/`：原樣複製到 `dist/` 的檔案，包含 favicon 與 `_headers`（安全 header）
 - `scripts/check-dist.test.mjs`：檢查建置出的 `dist/`
 - `DESIGN.md`：視覺規範；`GLOSSARY.md`：用語；`docs/adr/`：設計決策

@@ -4,13 +4,12 @@ Kyo 的個人入口站（kyomind.tw）。Astro 建置，部署在 Cloudflare Pag
 
 ## 規則
 
-- **push 前必須先問 Kyo**；commit 可以。`kyomind.tw` 綁定完成後，push 到 `main` 即部署正式環境（Cloudflare Pages 專案 `profile`）；`redesign` 是預覽站。
+- **push 前必須先問 Kyo**；commit 可以。push 到 `main` 即部署正式環境 `kyomind.tw`（Cloudflare Pages 專案 `profile`）；`redesign` 是預覽站。
 - **每次 commit 前 `make ready` 必須通過**。
 - **改任何視覺前先讀 `DESIGN.md`**。
 - **安全 header（含 CSP）只放在 `public/_headers`**。新增外部資源（script、圖片、analytics、字型）時要更新它，否則會被擋。
-- **不要修改或刪除 `CNAME`**，到 #10（切換滿 2 週後關閉舊站）之前都要保留。
-- **根目錄的 `index.html` 與 `assets/` 是舊站遺留**，保留到 #10，不要改動。GitHub Pages 目前服務凍結的 `legacy` 分支作為退路。
-- **文案需同步**：簡介與標語同時出現在 `description`、`og:*`、`twitter:*` 和頁面內文，中英兩版各自都要同步；文案集中在 `src/content/index.ts`，改一處就要全部一起改。
+- **舊站遺留與退路保留到 #10（切換滿 2 週後關閉舊站）**：不要修改或刪除 `CNAME` 與根目錄的 `index.html`、`assets/`，也不要刪除 `legacy` 分支；GitHub Pages 目前服務凍結的 `legacy` 分支作為退路。
+- **文案需同步**：所有文案集中在 `src/content/index.ts`。修改簡介或標語時，須同步成對欄位（`bio` ↔ `description`、`tagline` ↔ `title`；版型會自動帶入 `og:*` 與 `twitter:*`），中英兩版都要同步。
 
 ## Agent skills
 
