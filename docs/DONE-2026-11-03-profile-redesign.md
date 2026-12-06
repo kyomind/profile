@@ -7,12 +7,12 @@
 給下一個沒有上下文的 session。先讀這段就好，細節在後面。
 
 - **現況**：2026-11-03 08:59 UTC 已經切換。`kyomind.tw` 和 `www.kyomind.tw` 現在由 Cloudflare Pages 專案 `profile` 提供，內容是 `main` 分支的 Astro 站：首頁、專案頁、關於頁三頁，中文在根目錄、英文在 `/en/`，另有 404 頁。
-- **唯一還沒做的 ticket 是 #10**：關閉舊站，**2026-11-17 之後才能做**。做完 #10，就能關閉總 spec #1。
+- **改版已結案（2026-12-06）**：[#10](https://github.com/kyomind/profile/issues/10) 與 [#1](https://github.com/kyomind/profile/issues/1) 均已關閉。Cloudflare Pages 部署 `96514dc` 成功，部署後首頁、www、英文首頁、專案頁及關於頁均回 HTTP 200。
 - **#10 第一步完成（2026-12-06）**：Kyo 確認後停用舊 GitHub Pages，API 回傳 204，回查 Pages 為 404。`kyomind.tw` 與 `www.kyomind.tw` 皆仍提供 Astro 新站。
 - **`legacy` 遠端分支已刪（2026-12-06）**：刪除前確認 `807b000` 是 `main` 的祖先，刪除後回查分支為 404。
 - **已移除 `CNAME`（2026-12-06）**：依 #10 移除 GitHub Pages 專用檔與 `AGENTS.md` 的相關保留規則。
 - **舊 portfolio 已封存（2026-12-06）**：GitHub 回查 `isArchived=true`。封存後 `kyomind.tw` 和 `www.kyomind.tw` 均回 200。
-- **待處理**：`CNAME` 清理已本機提交（`cb6fc1a`），待確認推送。根目錄舊站檔案及預覽分支另待確認。
+- **結案範圍**：`CNAME` 清理（`cb6fc1a`）已隨 `96514dc` 部署。根目錄舊站檔案及 `redesign` 預覽分支留待另外確認。
 - **規則以 `AGENTS.md` 為準**。最常被忘記的三條：push 前一定要問 Kyo（push 到 `main` 就會直接部署正式站）；commit 前 `make ready` 必須通過；改視覺前先讀 `DESIGN.md`。
 - **詞彙以 `GLOSSARY.md` 為準**：入口站、首頁、專案頁、關於頁、代表作、產出、帳號、導覽、舊站、新站、預覽站、切換。
 - **Kyo 的核心原則**：UX 比 UI 重要，資訊好不好找比好不好看重要。視覺沿用舊站，不追求獨特。
@@ -103,12 +103,12 @@
 
 ## 待處理
 
-- **#10（2026-11-17 之後）**：每一步都要先問 Kyo。
+- **#10 結案紀錄（2026-12-06）**：
   1. 已完成關閉 GitHub Pages（2026-12-06）
   2. 已刪除遠端 `legacy`。預覽分支 `redesign` 是否清除另待確認。
-  3. 已移除 `CNAME` 與 `AGENTS.md` 對它的保留規則。根目錄的 `index.html`、`assets/` 和 README 的舊站說明待下一步確認。
+  3. 已移除 `CNAME` 與 `AGENTS.md` 對它的保留規則。根目錄的 `index.html`、`assets/` 仍保留，README 已記錄舊站下線。
   4. 已封存 `kyomind/portfolio`，GitHub 回查已封存。
-  5. 確認 `kyomind.tw` 仍然正常，然後關閉 #1
+  5. Cloudflare Pages 部署成功，正式站驗證通過，已依序關閉 #10 和 #1。
 - **小事，不急，也沒有開 issue**：
   - `www.kyomind.tw` 直接顯示網站，沒有 301 轉到 apex（頁面有 canonical，影響不大）
   - port 4321 被一個舊的 `python3 -m http.server` 佔著，pid 82754，看起來是 Kyo 自己開的

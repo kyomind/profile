@@ -24,4 +24,4 @@ make ready   # build + 檢查 dist/，commit 前必須通過
 
 Cloudflare Pages 專案 `profile` 以 `main` 為正式環境，`redesign` 為預覽站（https://redesign.profile-9vb.pages.dev）。
 
-GitHub Pages 目前提供凍結的 `legacy` 分支，作為退路，直到 #10 為止。根目錄的 `index.html`、`assets/` 與 `CNAME` 是舊站遺留，也保留到 #10。
+舊 GitHub Pages 已於 2026-12-06 停用，舊站最後一個 commit `807b000` 留在 `main` 歷史。根目錄的 `index.html` 與 `assets/` 為舊站留存檔案。下線證據見[改版交接](docs/DONE-2026-11-03-profile-redesign.md)。
