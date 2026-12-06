@@ -8,7 +8,10 @@
 
 - **現況**：2026-11-03 08:59 UTC 已經切換。`kyomind.tw` 和 `www.kyomind.tw` 現在由 Cloudflare Pages 專案 `profile` 提供，內容是 `main` 分支的 Astro 站：首頁、專案頁、關於頁三頁，中文在根目錄、英文在 `/en/`，另有 404 頁。
 - **唯一還沒做的 ticket 是 #10**：關閉舊站，**2026-11-17 之後才能做**。做完 #10，就能關閉總 spec #1。
-- **退路還在**：GitHub Pages 目前從凍結的 `legacy` 分支提供舊站。如果要回退，見下方「退路」一節。#10 之前不要刪 `legacy`、`CNAME`，也不要刪根目錄的 `index.html` 和 `assets/`。
+- **#10 第一步完成（2026-12-06）**：Kyo 確認後停用舊 GitHub Pages，API 回傳 204，回查 Pages 為 404。`kyomind.tw` 與 `www.kyomind.tw` 皆仍提供 Astro 新站。
+- **`legacy` 遠端分支已刪（2026-12-06）**：刪除前確認 `807b000` 是 `main` 的祖先，刪除後回查分支為 404。
+- **已移除 `CNAME`（2026-12-06）**：依 #10 移除 GitHub Pages 專用檔與 `AGENTS.md` 的相關保留規則。
+- **待處理**：根目錄舊站檔案與 portfolio 封存按 #10 逐步確認。原退路的設定記在下方。
 - **規則以 `AGENTS.md` 為準**。最常被忘記的三條：push 前一定要問 Kyo（push 到 `main` 就會直接部署正式站）；commit 前 `make ready` 必須通過；改視覺前先讀 `DESIGN.md`。
 - **詞彙以 `GLOSSARY.md` 為準**：入口站、首頁、專案頁、關於頁、代表作、產出、帳號、導覽、舊站、新站、預覽站、切換。
 - **Kyo 的核心原則**：UX 比 UI 重要，資訊好不好找比好不好看重要。視覺沿用舊站，不追求獨特。
@@ -100,9 +103,9 @@
 ## 待處理
 
 - **#10（2026-11-17 之後）**：每一步都要先問 Kyo。
-  1. 關閉 GitHub Pages
-  2. 刪除遠端的 `legacy` 和 `redesign` 分支
-  3. 移除 `CNAME`、根目錄的 `index.html` 和 `assets/`，並改掉 AGENTS.md 和 README 裡相關的規則。favicon 已經複製到 `public/`，可以放心刪
+  1. 已完成關閉 GitHub Pages（2026-12-06）
+  2. 已刪除遠端 `legacy`。預覽分支 `redesign` 是否清除另待確認。
+  3. 已移除 `CNAME` 與 `AGENTS.md` 對它的保留規則。根目錄的 `index.html`、`assets/` 和 README 的舊站說明待下一步確認。
   4. `gh repo archive kyomind/portfolio`
   5. 確認 `kyomind.tw` 仍然正常，然後關閉 #1
 - **小事，不急，也沒有開 issue**：

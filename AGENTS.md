@@ -8,7 +8,7 @@ Kyo 的個人入口站（kyomind.tw）。Astro 建置，部署在 Cloudflare Pag
 - **每次 commit 前 `make ready` 必須通過**。
 - **改任何視覺前先讀 `DESIGN.md`**。
 - **安全 header（含 CSP）只放在 `public/_headers`**。新增外部資源（script、圖片、analytics、字型）時要更新它，否則會被擋。
-- **舊站遺留與退路保留到 #10（切換滿 2 週後關閉舊站）**：不要修改或刪除 `CNAME` 與根目錄的 `index.html`、`assets/`，也不要刪除 `legacy` 分支；GitHub Pages 目前服務凍結的 `legacy` 分支作為退路。
+- **舊站檔案（#10）**：根目錄的 `index.html` 和 `assets/` 保留至 Kyo 確認清理。
 - **文案需同步**：所有文案集中在 `src/content/index.ts`。修改簡介或標語時，須同步成對欄位（`bio` ↔ `description`、`tagline` ↔ `title`；版型會自動帶入 `og:*` 與 `twitter:*`），中英兩版都要同步。
 
 ## Agent skills
