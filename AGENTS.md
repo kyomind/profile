@@ -5,6 +5,7 @@ Kyo 的個人入口站（kyomind.tw）。Astro 建置，部署在 Cloudflare Pag
 ## 規則
 
 - **push 前必須先問 Kyo**；commit 可以。push 到 `main` 即部署正式環境 `kyomind.tw`（Cloudflare Pages 專案 `profile`）；`redesign` 是預覽站。
+- **留在 `main` 的 commit 會自動部署**：Kyo 的機器每小時同步目前 checkout 的分支，working tree 乾淨且最新 commit 滿 45 分鐘就會 push。尚未獲准上線的修改，commit 到沒有 upstream 的本機分支。
 - **每次 commit 前 `make ready` 必須通過**。
 - **改任何視覺前先讀 `DESIGN.md`**。
 - **安全 header（含 CSP）只放在 `public/_headers`**。新增外部資源（script、圖片、analytics、字型）時要更新它，否則會被擋。
